@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bozail.com/schemas/prepress-job-spec.schema.json",
+  "title": "Commercial Print, Custom Packaging & Roll-Label Prepress Job Specification",
+  "description": "Machine-readable preflight specification schema for commercial printing, custom folding cartons, mylar pouches, BOPP roll labels, and wide-format signage.",
+  "type": "object",
+  "required": ["jobType", "trimSizeInches", "bleedInches", "colorSpace", "resolutionDpi", "substrate"],
+  "properties": {
+    "jobId": {
+      "type": "string",
+      "pattern": "^[A-Z]{2,4}-[0-9]{4}-[0-9]{3,6}$",
+      "description": "Production job identifier (e.g., BZJ-2026-3100 or SSJ-2026-1042)"
+    },
+    "jobType": {
+      "type": "string",
+      "enum": [
+        "folding_carton",
+        "corrugated_mailer_box",
+        "bopp_roll_label",
+        "mylar_standup_pouch",
+        "saddle_stitch_booklet",
+        "perfect_bound_catalog",
+        "sheetfed_commercial_print",
+        "wide_format_signage"
+      ]
+    },
+    "trimSizeInches": {
+      "type": "object",
+      "required": ["width", "height"],
+      "properties": {
+        "width": { "type": "number", "exclusiveMinimum": 0 },
+        "height": { "type": "number", "exclusiveMinimum": 0 },
+        "depth": { "type": "number", "exclusiveMinimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "bleedInches": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 2.0,
+      "default": 0.125,
+      "description": "Standard 0.125 in (3.175 mm) for commercial print/folding cartons; 0.0625 in for die-cut roll labels; 0.25-0.5 in for corrugated/wide-format hems."
+    },
+    "safeMarginInches": {
+      "type": "number",
+      "minimum": 0.0625,
+      "default": 0.125
+    },
+    "colorSpace": {
+      "type": "string",
+      "enum": ["CMYK", "CMYK+Pantone_Spot", "CMYK+White_Underbase", "Grayscale"]
+    },
+    "iccProfile": {
+      "type": "string",
+      "default": "GRACoL2013_CRPC6",
+      "examples": ["GRACoL2013_CRPC6", "GRACoL2013Uncoated_CRPC3", "SWOP2013C3_CRPC5"]
+    },
+    "maxTotalInkLimitPct": {
+      "type": "integer",
+      "minimum": 200,
+      "maximum": 340,
+      "default": 300
+    },
+    "resolutionDpi": {
+      "type": "integer",
+      "minimum": 72,
+      "maximum": 1200,
+      "default": 300
+    },
+    "fontsOutlinedOrEmbedded": {
+      "type": "boolean",
+      "const": true,
+      "description": "All live fonts must be converted to vector outlines or subset-embedded in PDF/X-4."
+    },
+    "substrate": {
+      "type": "string",
+      "examples": [
+        "16pt C2S SBS Folding Carton Board (350 GSM)",
+        "2.6 mil White BOPP w/ Permanent Acrylic Adhesive & PET Liner",
+        "2.0 mil Metallic Silver BOPP + Spot White Ink Underbase",
+        "100 lb Gloss Text (148 GSM)",
+        "E-Flute Corrugated White-Top Litho Laminate",
+        "4mm Coroplast / 3mm ACM / 13oz Matte Scrim Vinyl Banner"
+      ]
+    },
+    "specialSpotLayers": {
+      "type": "object",
+      "properties": {
+        "dielineSpotSwatch": { "type": "string", "default": "DIELINE_THRU_CUT", "description": "100% Magenta spot vector set to Overprint Stroke (0.25-0.5 pt)" },
+        "creaseScoreSwatch": { "type": "string", "default": "DIELINE_CREASE", "description": "100% Cyan dashed vector set to Overprint Stroke" },
+        "spotUvLayer": { "type": "boolean", "default": false },
+        "hotFoilStampLayer": { "type": "boolean", "default": false },
+        "whiteInkUnderbaseLayer": { "type": "boolean", "default": false }
+      },
+      "additionalProperties": false
+    },
+    "rollLabelSpec": {
+      "type": "object",
+      "properties": {
+        "unwindDirection": { "type": "integer", "minimum": 1, "maximum": 8 },
+        "coreInnerDiameterInches": { "type": "number", "enum": [1.0, 1.5, 3.0] },
+        "cornerRadiusInches": { "type": "number", "minimum": 0.03125, "default": 0.0625 },
+        "gapBetweenLabelsInches": { "type": "number", "default": 0.125 },
+        "maxRollOuterDiameterInches": { "type": "number", "default": 8.0 }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

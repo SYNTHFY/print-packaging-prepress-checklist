@@ -1,0 +1,29 @@
+{
+  "jobId": "BZJ-2026-3112",
+  "jobType": "bopp_roll_label",
+  "trimSizeInches": {
+    "width": 3.5,
+    "height": 2.25
+  },
+  "bleedInches": 0.0625,
+  "safeMarginInches": 0.0625,
+  "colorSpace": "CMYK+White_Underbase",
+  "iccProfile": "GRACoL2013_CRPC6",
+  "maxTotalInkLimitPct": 300,
+  "resolutionDpi": 300,
+  "fontsOutlinedOrEmbedded": true,
+  "substrate": "2.0 mil Metallic Silver BOPP + Spot White Ink Underbase",
+  "specialSpotLayers": {
+    "dielineSpotSwatch": "DIELINE_THRU_CUT",
+    "spotUvLayer": false,
+    "hotFoilStampLayer": false,
+    "whiteInkUnderbaseLayer": true
+  },
+  "rollLabelSpec": {
+    "unwindDirection": 4,
+    "coreInnerDiameterInches": 3.0,
+    "cornerRadiusInches": 0.0625,
+    "gapBetweenLabelsInches": 0.125,
+    "maxRollOuterDiameterInches": 8.0
+  }
+}

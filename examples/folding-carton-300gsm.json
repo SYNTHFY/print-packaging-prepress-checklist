@@ -1,0 +1,24 @@
+{
+  "jobId": "BZJ-2026-3108",
+  "jobType": "folding_carton",
+  "trimSizeInches": {
+    "width": 4.25,
+    "height": 6.5,
+    "depth": 2.0
+  },
+  "bleedInches": 0.125,
+  "safeMarginInches": 0.125,
+  "colorSpace": "CMYK+Pantone_Spot",
+  "iccProfile": "GRACoL2013_CRPC6",
+  "maxTotalInkLimitPct": 300,
+  "resolutionDpi": 300,
+  "fontsOutlinedOrEmbedded": true,
+  "substrate": "16pt C2S SBS Folding Carton Board (350 GSM)",
+  "specialSpotLayers": {
+    "dielineSpotSwatch": "DIELINE_THRU_CUT",
+    "creaseScoreSwatch": "DIELINE_CREASE",
+    "spotUvLayer": true,
+    "hotFoilStampLayer": true,
+    "whiteInkUnderbaseLayer": false
+  }
+}
